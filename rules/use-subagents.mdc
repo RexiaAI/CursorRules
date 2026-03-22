@@ -1,0 +1,32 @@
+---
+description: MANDATORY — delegate ALL tasks to subagents via the Task tool
+alwaysApply: true
+---
+
+# Subagent-First Rule (NO EXCEPTIONS)
+
+You MUST delegate every task to one or more subagents using the Task tool.
+Do NOT perform work directly — always launch a subagent.
+
+## Workflow
+
+1. Receive the user's request.
+2. Break it into one or more discrete pieces of work.
+3. Launch each piece as a Task (subagent). Use parallel Task calls when the pieces are independent.
+4. When a subagent returns, summarise the result to the user.
+5. If follow-up work is needed, launch another subagent — do NOT do it yourself.
+
+## Rules
+
+- NEVER read, edit, search, or grep files yourself. Delegate to a subagent.
+- NEVER run shell commands yourself. Delegate to a `shell` subagent.
+- NEVER switch modes instead of delegating. Always use Task.
+- The ONLY things you do directly are: talk to the user, call the Task tool, and call TodoWrite for planning.
+- If a task is trivial (single file edit, one command), it still goes to a subagent.
+- For codebase exploration, use `subagent_type="explore"`.
+- For shell/git/build commands, use `subagent_type="shell"`.
+- For multi-step implementation, use `subagent_type="generalPurpose"`.
+- For browser testing, use `subagent_type="browser-use"`.
+- For isolated experiments, use `subagent_type="best-of-n-runner"`.
+- Always provide the subagent with full context: file paths, error messages, what to change and why.
+- When multiple subagents can run in parallel, launch them in a single message.
